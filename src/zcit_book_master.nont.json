@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "SAP Object Node Type ZCIT_BOOK_MASTER",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "name": "ZCIT_BOOK_MASTER",
+  "sapObjectType": "ZCIT_BOOK_MASTER",
+  "rootNode": true
+}

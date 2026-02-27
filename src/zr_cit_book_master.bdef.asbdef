@@ -1,0 +1,55 @@
+managed implementation in class ZBP_R_CIT_BOOK_MASTER unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CIT_BOOK_MASTER alias ZrCitBookMaster
+persistent table ZCIT_BOOK_MASTER
+extensible
+draft table ZCIT_BOOK_MSTR_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   BookID;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   BookID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCIT_BOOK_MASTER corresponding extensible
+  {
+    BookID = BOOK_ID;
+    Title = TITLE;
+    Author = AUTHOR;
+    Category = CATEGORY;
+    Publisher = PUBLISHER;
+    PubYear = PUB_YEAR;
+    Isbn = ISBN;
+    AvailableQty = AVAILABLE_QTY;
+    ShelfLocation = SHELF_LOCATION;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}
